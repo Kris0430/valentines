@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Rose Day Kuttyma❤️</title>
+  <style>
+    body { 
+      margin: 0; padding: 0; overflow: hidden; 
+      background: radial-gradient(circle, #4a0e0e, #2d0707, #1a0000); 
+      display: flex; flex-direction: column; justify-content: center; align-items: center; 
+      min-height: 100vh; color: #ffdbac; font-family: 'Arial Black', sans-serif; 
+      font-size: 24px; text-align: center; position: relative;
+    }
+    .bouquet-container { width: 380px; height: 420px; position: relative; margin-bottom: 20px; }
+    svg { width: 100%; height: 100%; }
+    
+    /* Flower Pot */
+    .pot { fill: #8B4513; stroke: #654321; stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+    
+    /* Stem */
+    .stem { 
+      stroke: #1a531a; stroke-width: 8; stroke-linecap: round; fill: none; 
+      stroke-dasharray: 4,4; opacity: 0; animation: grow 2.5s ease-out 0.5s forwards; 
+    }
+    @keyframes grow { from { stroke-dashoffset: 450; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+    
+    /* LARGER ROSE PETALS */
+    .petal { 
+      fill: #c41e3a; stroke: #a11227; stroke-width: 1.5; stroke-linejoin: round;
+      opacity: 0; transform-origin: center bottom; 
+      animation: bloom 2s ease-out forwards; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+    }
+    .petal-outer { rx: 45 ry: 55; animation-delay: 1s; }
+    .petal-mid { rx: 38 ry: 48; animation-delay: 1.3s; }
+    .petal-inner { rx: 32 ry: 42; animation-delay: 1.6s; }
+    
+    @keyframes bloom { 
+      0% { opacity: 0; transform: scale(0.1) rotate(0deg); } 
+      50% { opacity: 0.9; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); } 
+    }
+    
+    /* Leaves */
+    .leaf { 
+      fill: #2d8a2d; stroke: #1a531a; stroke-width: 2; opacity: 0; 
+      animation: growLeaf 2s ease-out 1.8s forwards; 
+    }
+    @keyframes growLeaf { 0% { opacity: 0; transform: scale(0); } 100% { opacity: 1; transform: scale(1); } }
+    
+    /* FIXED: Petals falling PERFECTLY CENTERED */
+    .falling-petal { 
+      position: absolute; width: 22px; height: 28px; 
+      background: radial-gradient(circle at 30% 30%, #c41e3a, #a11227); 
+      border-radius: 70% 30% 60% 40%; 
+      opacity: 0.85; box-shadow: 0 3px 8px rgba(196,30,58,0.5); 
+      pointer-events: none; animation: petalFall linear infinite; 
+      top: 420px; /* Start from bouquet bottom */
+    }
+    @keyframes petalFall { 
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; } 
+      100% { transform: translateY(450px) rotate(720deg) scale(0.7); opacity: 0; } 
+    }
+    
+    .text { 
+      position: relative; z-index: 10; line-height: 1.4; max-width: 90%; 
+      opacity: 0; animation: fadeIn 2s ease-in-out 2.5s forwards; 
+    }
+    .heart { color: #ff4d6d; font-size: 2.2em; animation: heartbeat 1.5s infinite; display: block; }
+    @keyframes fadeIn { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    
+    @media (max-width: 480px) { 
+      .bouquet-container { width: 340px; height: 390px; } 
+      .falling-petal { width: 20px; height: 26px; }
+      body { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bouquet-container">
+    <svg viewBox="0 0 380 420">
+      <!-- Flower Pot -->
+      <path class="pot" d="M80,360 Q190,380 300,360 L300,400 L80,400 Z" />
+      <ellipse class="pot" cx="190" cy="365" rx="105" ry="8" fill="#654321" />
+      
+      <!-- Rose 1 (Center) -->
+      <g transform="translate(0,0)">
+        <path class="stem" d="M190,355 Q195,285 190,215 Q185,155 190,135" stroke-dashoffset="450" stroke-dasharray="450" />
+        <ellipse class="petal petal-outer" cx="190" cy="135" rx="45" ry="55" transform="rotate(-8 190 135)" />
+        <ellipse class="petal petal-outer" cx="172" cy="143" rx="40" ry="50" transform="rotate(-25 190 135)" />
+        <ellipse class="petal petal-outer" cx="208" cy="143" rx="40" ry="50" transform="rotate(18 190 135)" />
+        <ellipse class="petal petal-mid" cx="182" cy="127" rx="36" ry="46" transform="rotate(-12 190 135)" />
+        <ellipse class="petal petal-mid" cx="198" cy="127" rx="36" ry="46" transform="rotate(12 190 135)" />
+        <ellipse class="petal petal-inner" cx="188" cy="120" rx="30" ry="40" />
+        <ellipse class="petal petal-inner" cx="192" cy="120" rx="30" ry="40" />
+        <ellipse class="leaf" cx="165" cy="245" rx="38" ry="22" transform="rotate(-35 165 245)" />
+      </g>
+      
+      <!-- Rose 2 (Right Center) -->
+      <g transform="translate(50,-12)">
+        <path class="stem" d="M190,355 Q195,290 190,220 Q185,160 190,140" stroke-dashoffset="450" stroke-dasharray="450" />
+        <ellipse class="petal petal-outer" cx="190" cy="140" rx="43" ry="53" transform="rotate(5 190 140)" />
+        <ellipse class="petal petal-mid" cx="182" cy="132" rx="35" ry="45" transform="rotate(10 190 140)" />
+        <ellipse class="petal petal-inner" cx="188" cy="125" rx="29" ry="39" />
+        <ellipse class="leaf" cx="215" cy="250" rx="35" ry="20" transform="rotate(32 215 250)" />
+      </g>
+      
+      <!-- Rose 3 (Left Center) -->
+      <g transform="translate(-50,-10)">
+        <path class="stem" d="M190,355 Q195,280 190,210 Q185,150 190,138" stroke-dashoffset="450" stroke-dasharray="450" />
+        <ellipse class="petal petal-outer" cx="190" cy="138" rx="44" ry="54" transform="rotate(-5 190 138)" />
+        <ellipse class="petal petal-mid" cx="198" cy="130" rx="36" ry="46" transform="rotate(-10 190 138)" />
+        <ellipse class="petal petal-inner" cx="192" cy="123" rx="30" ry="40" />
+        <ellipse class="leaf" cx="145" cy="240" rx="36" ry="21" transform="rotate(-32 145 240)" />
+      </g>
+      
+      <!-- Rose 4 (Right Outer) -->
+      <g transform="translate(80,-20)">
+        <path class="stem" d="M190,355 Q195,295 190,225 Q185,165 190,142" stroke-dashoffset="450" stroke-dasharray="450" />
+        <ellipse class="petal petal-outer" cx="190" cy="142" rx="42" ry="52" />
+        <ellipse class="petal petal-mid" cx="182" cy="134" rx="34" ry="44" />
+        <ellipse class="petal petal-inner" cx="188" cy="127" rx="28" ry="38" />
+      </g>
+      
+      <!-- Rose 5 (Left Outer) -->
+      <g transform="translate(-80,-18)">
+        <path class="stem" d="M190,355 Q195,285 190,215 Q185,155 190,140" stroke-dashoffset="450" stroke-dasharray="450" />
+        <ellipse class="petal petal-outer" cx="190" cy="140" rx="43" ry="53" />
+        <ellipse class="petal petal-mid" cx="198" cy="132" rx="35" ry="45" />
+        <ellipse class="petal petal-inner" cx="192" cy="125" rx="29" ry="39" />
+      </g>
+    </svg>
+  </div>
+  
+  <div class="text">
+    Happy Rose Day, Mrs. Kris Wesley! 🌹<br>
+    You're my forever bloom ❤️<br>
+    I'm Sorry I am not able to give you a real flower <br>
+    but you will surely receive it tomorrow evening
+    <span class="heart">💕</span>
+  </div>
+
+  <script>
+    // FIXED: Petals fall PERFECTLY CENTERED under bouquet
+    function createFallingPetal() {
+      const petal = document.createElement("div");
+      petal.className = "falling-petal";
+      document.body.appendChild(petal);
+      
+      const size = Math.random() * 10 + 16;
+      petal.style.width = size + "px";
+      petal.style.height = (size * 1.25) + "px";
+      
+      // PERFECT CENTER: bouquet is 380px wide, petals span exactly center 200px
+      petal.style.left = `calc(50% + ${Math.random() * 200 - 100}px - ${size/2}px)`;
+      
+      petal.style.animationDuration = (Math.random() * 6 + 4) + "s";
+      petal.style.animationDelay = Math.random() * 2 + "s";
+      
+      setTimeout(() => petal.remove(), 10000);
+    }
+    
+    setTimeout(() => setInterval(createFallingPetal, 300), 2500);
+    
+    document.querySelector('.bouquet-container').addEventListener('click', () => {
+      document.querySelector('svg').style.transform = 'scale(1.02) rotate(0.5deg)';
+      setTimeout(() => document.querySelector('svg').style.transform = 'scale(1) rotate(0deg)', 200);
+    });
+  </script>
+</body>
+</html>
